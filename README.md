@@ -61,4 +61,5 @@ so submitted code stays clean and fast.
 
 - `template.cpp` - starting point (fast IO, common typedefs/macros, debug helpers).
 - `Makefile` - build / run / test helper (`make help`).
+- `playground/` - scratch space; contents are git-ignored (see `playground/README.md`).
 - `.bin/` - compiled binaries (git-ignored).

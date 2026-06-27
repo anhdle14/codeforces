@@ -55,6 +55,10 @@ help:
 	  '  make clean                remove $(BIN)/' \
 	  '  make help                 show this help' \
 	  '' \
+	  'p may be a path, so files in subfolders work too:' \
+	  '  make run p=playground/scratch       # builds playground/scratch.cpp' \
+	  '  make test p=contests/1850/A         # uses contests/1850/A.in + .out' \
+	  '' \
 	  'Environment overrides:' \
 	  '  CXX   compiler        (default: g++-16)' \
 	  '  STD   C++ standard    (default: gnu++23)' \
@@ -67,14 +71,15 @@ new:
 	@test -f template.cpp || { echo "error: template.cpp not found" >&2; exit 1; }
 	@dst="$(p).cpp"; \
 	 test ! -e "$$dst" || { echo "error: $$dst already exists" >&2; exit 1; }; \
+	 mkdir -p "$$(dirname "$$dst")"; \
 	 cp template.cpp "$$dst"; echo "created $$dst"
 
 # Incremental compile: rebuild only when the source is newer than the binary.
-$(BIN)/%: %.cpp | $(BIN)
+# `%` matches slashes too, so p can be a path like `playground/scratch` or
+# `contests/1850/A`; `mkdir -p $(@D)` creates the matching dir under .bin/.
+$(BIN)/%: %.cpp
+	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) $< -o $@
-
-$(BIN):
-	@mkdir -p $(BIN)
 
 # `build` just ensures the binary exists/up-to-date via the pattern-rule
 # prerequisite; the @: no-op recipe keeps make from printing "Nothing to be done".

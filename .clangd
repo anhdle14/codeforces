@@ -1,0 +1,17 @@
+# clangd config for this repo. The actual build uses g++-16 (see Makefile),
+# but clangd parses with its own clang frontend, which on macOS does NOT ship
+# <bits/stdc++.h> and defaults to an older C++ standard. Two fixes:
+#
+#   Compiler: g++-16  -> clangd queries g++-16 for its system include paths
+#                        (incl. the target-specific dir holding bits/stdc++.h),
+#                        so it tracks gcc upgrades automatically. Requires
+#                        clangd to be started with a matching --query-driver
+#                        allowlist (see nvim note below).
+#   Add: -std=gnu++23 -> matches `STD ?= gnu++23` so C++23 features like
+#                        explicit object params ("deducing this") stop erroring.
+#   Add: -DLOCAL      -> matches the build so #ifdef LOCAL code is analyzed.
+CompileFlags:
+  Compiler: g++-16
+  Add:
+    - -std=gnu++23
+    - -DLOCAL

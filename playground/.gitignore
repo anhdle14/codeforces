@@ -1,0 +1,7 @@
+# Playground: scratch space for experiments and throwaway snippets.
+# Everything in this folder is git-ignored EXCEPT this file and the README,
+# so the folder exists on clone but its contents stay local to your machine.
+*
+!.gitignore
+!README.md
+!main.cpp
